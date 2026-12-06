@@ -60,7 +60,6 @@ app/
 │       └── NotePreview.module.css
 └── notes/
     ├── loading.tsx                 # loader for notes routes
-    ├── error.tsx                   # notes error
     ├── filter/
     │   ├── layout.tsx              # {sidebar} + {children}
     │   ├── LayoutNotes.module.css
@@ -72,7 +71,8 @@ app/
     │   └── [...slug]/
     │       ├── page.tsx            # SSR: tag from URL (all → no tag, unknown → 404), prefetch list
     │       ├── Notes.client.tsx    # list, search, pagination, create modal
-    │       └── NotesPage.module.css
+    │       ├── NotesPage.module.css
+    │       └── error.tsx           # list error (sidebar stays visible)
     └── [id]/
         ├── page.tsx                # SSR: prefetch one note
         ├── NoteDetails.client.tsx  # note details (useParams + useQuery)
@@ -91,9 +91,7 @@ components/                         # each: Name.tsx + Name.module.css
 ├── ErrorMessage/                   # error message
 └── EmptyState/                     # "No notes found"
 lib/
-└── api/
-    ├── api.ts                      # axios instance (base URL, token)
-    └── notes.ts                    # fetchNotes, fetchNoteById, createNote, deleteNote, PER_PAGE
+└── api.ts                          # axios instance, fetchNotes, fetchNoteById, createNote, deleteNote, PER_PAGE
 types/
 └── note.ts                         # NOTE_TAGS, NoteTag, Note, NewNote
 ```

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { QueryClient, HydrationBoundary, dehydrate } from '@tanstack/react-query';
-import { fetchNotes, PER_PAGE } from '@/lib/api/notes';
+import { fetchNotes, PER_PAGE } from '@/lib/api';
 import { NOTE_TAGS, type NoteTag } from '@/types/note';
 import NotesClient from './Notes.client';
 
