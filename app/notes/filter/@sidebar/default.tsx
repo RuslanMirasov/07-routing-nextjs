@@ -1,5 +1,1 @@
-const SidebarNotes = () => {
-  return <p>Sidebar</p>;
-};
-
-export default SidebarNotes;
+export { default } from './SidebarNotes';
